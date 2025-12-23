@@ -489,11 +489,7 @@ extension WebSocketActorSystem {
                                                        handler: handler)
                 }
 
-                // As implicit opening of existential becomes part of the language,
-                // this underscored feature is no longer necessary. Please refer to
-                // SE-352 Implicitly Opened Existentials:
-                // https://github.com/apple/swift-evolution/blob/main/proposals/0352-implicit-open-existentials.md
-                try await _openExistential(anyRecipient, do: doExecuteDistributedTarget)
+                try await doExecuteDistributedTarget(recipient: anyRecipient)
             }
             catch {
                 taggedLogger
